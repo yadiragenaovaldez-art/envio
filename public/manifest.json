@@ -1,0 +1,20 @@
+{
+  "short_name": "EnvioMaster",
+  "name": "EnvioMaster Local - Sistema de Envíos",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/shipping/192/192",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://picsum.photos/seed/shipping/512/512",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#dc2626",
+  "background_color": "#FFFDF0"
+}

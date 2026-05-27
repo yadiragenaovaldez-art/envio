@@ -1,0 +1,41 @@
+GUÍA DEFINITIVA: INSTALACIÓN DE ENVIOMASTER EN TU PC
+====================================================
+
+Sigue estos pasos para tener el programa funcionando como una aplicación real en tu escritorio.
+
+PASO 1: INSTALAR EL MOTOR (NODE.JS)
+-----------------------------------
+Si aún no lo tienes, descarga e instala Node.js desde aquí:
+https://nodejs.org/ (Elige la opción que dice "LTS").
+
+PASO 2: DESCARGAR Y EXTRAER
+---------------------------
+1. Descarga el archivo ZIP de este proyecto.
+2. Haz clic derecho sobre el ZIP y selecciona "Extraer todo".
+3. Pon la carpeta en un lugar fácil de encontrar (ejemplo: tu Escritorio).
+
+PASO 3: PREPARAR EL PROGRAMA (TERMINAL)
+---------------------------------------
+1. Abre la carpeta donde extrajiste los archivos.
+2. En la barra de arriba (donde sale la dirección de la carpeta), escribe "cmd" y presiona Enter.
+3. Se abrirá una ventana negra. Escribe este comando y presiona Enter:
+   npm install
+   (Espera a que terminen de cargarse todas las barritas).
+
+PASO 4: CREAR EL INSTALADOR (.EXE)
+----------------------------------
+1. En la misma ventana negra, escribe este comando final:
+   npm run electron:build
+2. Espera unos 2-3 minutos. Cuando termine, verás que la ventana te permite escribir de nuevo.
+
+PASO 5: INSTALACIÓN FINAL
+-------------------------
+1. Vuelve a tu carpeta normal de archivos.
+2. Verás que apareció una carpeta nueva llamada "dist_electron".
+3. Entra ahí y busca el archivo: "EnvioMaster Local Setup 1.0.0.exe".
+4. Haz doble clic en él para instalarlo.
+
+¡LISTO! Ahora tendrás un icono de EnvioMaster en tu escritorio.
+----------------------------------------------------------------
+IMPORTANTE: Tus datos, el logo y el nombre de la empresa se guardarán 
+automáticamente en tu PC y no se borrarán al cerrar el programa.
