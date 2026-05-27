@@ -304,6 +304,16 @@ export default function App() {
   const [lastShipment, setLastShipment] = useState<Shipment | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [customerToDelete, setCustomerToDelete] = useState<string | null>(null);
+  const [showPrintHint, setShowPrintHint] = useState(false);
+
+  const handlePrint = () => {
+    try {
+      window.print();
+    } catch (err) {
+      console.warn("Printing failed inside iframe context:", err);
+      setShowPrintHint(true);
+    }
+  };
 
   // Load initial data
   useEffect(() => {
@@ -1042,7 +1052,7 @@ export default function App() {
       </footer>
 
       {/* Printable Ticket Area */}
-      <div className="hidden print:block fixed inset-0 bg-white z-[9999]">
+      <div className="hidden print:block fixed inset-0 bg-white z-[9999]" id="printable-ticket-area">
         <style dangerouslySetInnerHTML={{ __html: `
           @media print {
             @page { 
@@ -1052,10 +1062,21 @@ export default function App() {
             body { 
               margin: 0; 
               padding: 0; 
-              background: white;
+              background: white !important;
               -webkit-print-color-adjust: exact;
             }
-            .no-print { display: none !important; }
+            header, main, footer, .no-print {
+              display: none !important;
+            }
+            #printable-ticket-area {
+              display: block !important;
+              position: absolute !important;
+              left: 0 !important;
+              top: 0 !important;
+              width: 100% !important;
+              height: 100% !important;
+              background: white !important;
+            }
             .print-container {
               transform: rotate(${rotation}deg);
               transform-origin: center;
@@ -1127,6 +1148,15 @@ export default function App() {
                 </div>
               </div>
 
+              {typeof window !== 'undefined' && window.self !== window.top && (
+                <div className="mx-6 mb-2 p-3 bg-yellow-400 text-red-950 rounded-xl flex items-start gap-2 text-[11px] font-bold select-none no-print shadow-sm">
+                  <span className="text-base leading-none shrink-0">💡</span>
+                  <p className="leading-snug">
+                    <strong>¡Atención!</strong> Abre esta app en una nueva pestaña (botón arriba a la derecha en el editor) para que funcione el botón de imprimir sin bloqueos.
+                  </p>
+                </div>
+              )}
+
               <div className="p-6 bg-white border-t border-gray-100 flex gap-3">
                 <button
                   onClick={() => setShowPreview(false)}
@@ -1135,13 +1165,53 @@ export default function App() {
                   Cerrar
                 </button>
                 <button
-                  onClick={() => {
-                    window.print();
-                    setShowPreview(false);
-                  }}
+                  onClick={handlePrint}
                   className="flex-[2] py-4 bg-red-600 hover:bg-red-700 text-yellow-400 font-black rounded-2xl shadow-lg shadow-red-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 uppercase text-sm"
                 >
                   Confirmar e Imprimir <Printer className="w-5 h-5" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Print Hint Modal */}
+      <AnimatePresence>
+        {showPrintHint && (
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-red-950/80 backdrop-blur-md no-print">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden p-8 text-center"
+            >
+              <div className="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                <Printer className="w-8 h-8 text-red-600" />
+              </div>
+              <h3 className="text-xl font-black text-red-700 uppercase mb-2">Impresión Bloqueada</h3>
+              <p className="text-red-900/60 font-medium mb-6 leading-relaxed text-xs">
+                Has intentado imprimir dentro de la vista previa de AI Studio. Tu navegador bloquea la apertura de servicios como la impresión dentro de paneles incrustados (iframes) para proteger tu seguridad.
+              </p>
+              
+              <div className="bg-red-50 border border-red-100 rounded-2xl p-4 text-left mb-6 space-y-2">
+                <p className="font-bold text-red-800 text-xs uppercase">Solución en 1 segundo:</p>
+                <ol className="text-xs text-red-800/80 list-decimal pl-4 space-y-1 font-bold">
+                  <li>Haz clic en el botón <strong>"Abrir en pestaña nueva"</strong> situado en la esquina superior derecha de la pantalla (el icono de la flecha con cuadro).</li>
+                  <li>Inicia sesión o usa la aplicación normalmente.</li>
+                  <li>¡Presiona imprimir y se abrirá el cuadro de diálogo de impresión al instante!</li>
+                </ol>
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => {
+                    setShowPrintHint(false);
+                    setShowPreview(false);
+                  }}
+                  className="flex-1 py-4 bg-red-600 hover:bg-red-700 text-yellow-400 font-black rounded-2xl transition-all uppercase text-sm shadow-md"
+                >
+                  Entendido, abrir en pestaña nueva
                 </button>
               </div>
             </motion.div>
